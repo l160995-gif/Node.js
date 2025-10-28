@@ -1,0 +1,28 @@
+// server.js
+const express = require('express');
+const app = express();
+const port = process.env.PORT || 3000;
+
+function daysUntilSaturday() {
+  const today = new Date();
+  const dayOfWeek = today.getDay();
+  const daysLeft = (6 - dayOfWeek + 7) % 7 || 7;
+  return daysLeft;
+}
+
+app.get('/', (req, res) => {
+  const daysLeft = daysUntilSaturday();
+  res.send(`
+    <html>
+      <head><title>Зворотній відлік</title></head>
+      <body style="font-family: sans-serif; text-align: center; margin-top: 50px;">
+        <h1>До наступної суботи лишилось:</h1>
+        <h2>${daysLeft} ${daysLeft === 1 ? 'день' : (daysLeft < 5 ? 'дні' : 'днів')}</h2>
+      </body>
+    </html>
+  `);
+});
+
+app.listen(port, () => {
+  console.log(`Застосунок працює на порту ${port}`);
+});
